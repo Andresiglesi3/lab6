@@ -11,10 +11,10 @@ public class Main {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(750, 750);
 
-        JPanel boardContainerPanel=new JPanel(new GridLayout(8, 8));
-        JPanel[][] boardCellArray=new JPanel[8][8];
-        for(int row=0;row<8;row++){
-            for(int col=0;col<8;col++){
+        JPanel boardContainerPanel=new JPanel(new GridLayout(9, 9));
+        JPanel[][] boardCellArray=new JPanel[9][9];
+        for(int row=0;row<9;row++){
+            for(int col=0;col<9;col++){
                 JPanel boardCell=new JPanel(new GridLayout());
                 boolean isWhite=(row+col)%2==0;
                 boardCell.setBackground(isWhite ? Color.WHITE:Color.GRAY);
@@ -23,6 +23,13 @@ public class Main {
             }
         }
 
+        for(int row=0;row<8;row++){
+            boardCellArray[row][0].add(new JLabel(Integer.toString(8-row)));
+        }
+        String charLabels="ABCDEFGH";
+        for(int col=1;col<=8;col++){
+            boardCellArray[8][col].add(new JLabel(charLabels.substring(col-1,col)));
+        }
 
         frame.add(boardContainerPanel,BorderLayout.CENTER);
 
